@@ -1,0 +1,13 @@
+export default function Experience(){
+  return (
+    <section className="section w-11/12 mx-auto">
+      <h2 className="text-3xl font-bold text-primary mb-6">Experience</h2>
+
+      <div className="bg-white p-6 rounded-xl shadow">
+        <h4 className="font-semibold">Web Developer Intern — Company XYZ</h4>
+        <p className="text-sm text-gray-600">June 2024 - Aug 2024</p>
+        <p className="mt-2 text-gray-700">Describe tasks: built components, fixed bugs, deployed features etc.</p>
+      </div>
+    </section>
+  );
+}
