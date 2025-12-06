@@ -1,16 +1,174 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Poppins:wght@600;700&display=swap');
-
+/* globals.css */
 @import "tailwindcss";
 
-html,body { height:100%; }
-body {
-  font-family: "Inter", sans-serif;
-  background: linear-gradient(180deg, #f8fbf8 0%, #ffffff 100%);
+/* Custom theme variables */
+@theme {
+  --color-primary: #6366f1;
+  --color-secondary: #8b5cf6;
+  --color-accent: #ec4899;
+  --gradient-primary: linear-gradient(
+    135deg,
+    #6366f1 0%,
+    #8b5cf6 50%,
+    #ec4899 100%
+  );
+  --gradient-dark: linear-gradient(135deg, #1e293b 0%, #334155 100%);
 }
 
-/* headings */
-h1,h2,h3 { font-family: "Poppins", sans-serif; }
+/* Custom styles */
+:root {
+  --primary-glow: 0 0 20px rgba(99, 102, 241, 0.3);
+}
 
-/* helpers */
-.section { padding: 3rem 0; }
-.btn-glow { box-shadow: 0 8px 30px rgba(16,185,129,0.12); }
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Inter", sans-serif;
+  background: #f9fafb;
+}
+
+/* Custom button styles */
+.btn {
+  @apply px-6 py-3 rounded-lg font-medium transition-all duration-300;
+}
+
+.btn-primary {
+  @apply bg-gradient-to-r from-primary to-secondary text-white shadow-lg hover:shadow-xl hover:scale-[1.02] active:scale-[0.98];
+}
+
+.btn-outline {
+  @apply border-2 border-primary text-primary hover:bg-primary hover:text-white;
+}
+
+/* Custom animations */
+.float-animation {
+  animation: float 3s ease-in-out infinite;
+}
+
+.glow-animation {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(
+    to bottom,
+    var(--color-primary),
+    var(--color-secondary)
+  );
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(
+    to bottom,
+    var(--color-secondary),
+    var(--color-accent)
+  );
+}
+
+/* Fix DaisyUI button visibility */
+.btn {
+  min-height: 3rem;
+  padding: 0.75rem 1.5rem;
+  font-size: 1rem;
+  font-weight: 500;
+  border-radius: 0.75rem;
+  transition: all 0.3s ease;
+}
+
+/* Ensure button text is visible */
+.btn-primary {
+  color: white !important;
+  background: linear-gradient(
+    135deg,
+    var(--color-primary),
+    var(--color-secondary)
+  ) !important;
+  border: none !important;
+}
+
+.btn-outline {
+  color: var(--color-primary) !important;
+  border: 2px solid var(--color-primary) !important;
+  background: transparent !important;
+}
+
+.btn-outline:hover {
+  color: white !important;
+  background: var(--color-primary) !important;
+}
+
+/* Responsive typography for About section */
+@media (max-width: 768px) {
+  .about-text {
+    font-size: 1rem;
+    line-height: 1.8;
+  }
+
+  .about-heading {
+    font-size: 2.5rem;
+  }
+}
+
+/* Add this to your globals.css */
+@keyframes shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.animate-shimmer {
+  animation: shimmer 2s infinite;
+}
+
+/* Custom gradient backgrounds */
+.gradient-bg-primary {
+  background: linear-gradient(
+    135deg,
+    rgba(99, 102, 241, 0.1) 0%,
+    rgba(139, 92, 246, 0.1) 100%
+  );
+}
+
+.gradient-bg-secondary {
+  background: linear-gradient(
+    135deg,
+    rgba(139, 92, 246, 0.1) 0%,
+    rgba(236, 72, 153, 0.1) 100%
+  );
+}
+
+/* Glass morphism effect */
+.glass-morphism {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+@keyframes shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.animate-shimmer {
+  animation: shimmer 2s infinite;
+}

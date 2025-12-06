@@ -3,13 +3,12 @@ export const PROFILE = {
   title: "Full Stack Developer (MERN & Next.js)",
   email: "rabinbd22@gmail.com",
   phone: "+8801742078999",
+  whatsapp: "+8801742078999",
   location: "Dhaka, Bangladesh",
   socials: {
     github: "https://github.com/devTechware",
-    linkedin: "linkedin.com/in/rabin-khandakar",
-    // twitter: "https://twitter.com",
-    // facebook: "https://www.facebook.com"
+    linkedin: "https://linkedin.com/in/rabin-khandakar",
   },
-  resume: "/resume.pdf", // put resume.pdf inside public/
+  resume: "/resume.pdf",
   photo: "/profile.png"
 };
