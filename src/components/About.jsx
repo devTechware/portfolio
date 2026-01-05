@@ -1,333 +1,3 @@
-// "use client";
-
-// import { motion } from "framer-motion";
-
-// export default function About() {
-//   return (
-//     <section id="about" className="py-32 bg-white">
-//       <div className="w-11/12 mx-auto max-w-4xl">
-//         {/* Section Header */}
-//         <motion.div
-//           initial={{ opacity: 0 }}
-//           whileInView={{ opacity: 1 }}
-//           viewport={{ once: true }}
-//           className="text-center mb-20"
-//         >
-//           <div className="inline-block px-4 py-2 border border-gray-200 rounded-full mb-6">
-//             <span className="text-sm text-gray-600">About</span>
-//           </div>
-//           <h1 className="text-5xl md:text-6xl font-light text-gray-900 leading-tight mb-8">
-//             Digital Craftsman
-//             <br />
-//             <span className="font-normal text-primary">
-//               Creating with Purpose
-//             </span>
-//           </h1>
-//         </motion.div>
-
-//         {/* Content */}
-//         <div className="space-y-16">
-//           {/* Main Paragraph */}
-//           <motion.div
-//             initial={{ opacity: 0, y: 20 }}
-//             whileInView={{ opacity: 1, y: 0 }}
-//             viewport={{ once: true }}
-//             transition={{ delay: 0.2 }}
-//             className="text-center"
-//           >
-//             <p className="text-2xl text-gray-600 leading-relaxed max-w-3xl mx-auto">
-//               I build digital experiences that blend elegant design with robust
-//               engineering. Through thoughtful code and user-centric solutions, I
-//               create products that are both beautiful and functional.
-//             </p>
-//           </motion.div>
-
-//           {/* Two Columns */}
-//           <div className="grid md:grid-cols-2 gap-8">
-//             {/* Left - Approach */}
-//             <motion.div
-//               initial={{ opacity: 0, x: -30 }}
-//               whileInView={{ opacity: 1, x: 0 }}
-//               viewport={{ once: true }}
-//               transition={{ duration: 0.7, delay: 0.3 }}
-//               className="group relative"
-//             >
-//               {/* Decorative background */}
-//               <div className="absolute inset-0 bg-linear-to-br from-primary/10 via-primary/5 to-secondary/10 rounded-3xl blur-xl group-hover:blur-2xl transition-all duration-500" />
-//               <div className="absolute -inset-1 bg-linear-to-r from-primary/20 to-secondary/20 rounded-3xl blur opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-
-//               {/* Content */}
-//               <div className="relative bg-white/80 backdrop-blur-sm border border-white/40 rounded-2xl p-8 shadow-lg shadow-primary/5 hover:shadow-xl hover:shadow-primary/10 transition-all duration-300">
-//                 {/* Decorative icon */}
-//                 <div className="absolute -top-4 -right-4 w-16 h-16 rounded-2xl bg-linear-to-br from-primary to-secondary flex items-center justify-center shadow-lg">
-//                   <span className="text-2xl text-white">✨</span>
-//                 </div>
-
-//                 <h3 className="text-2xl font-bold bg-linear-to-r from-primary to-secondary bg-clip-text text-transparent mb-6">
-//                   My Approach
-//                 </h3>
-
-//                 <div className="space-y-6">
-//                   <div className="flex items-start gap-4 p-4 rounded-xl bg-linear-to-r from-primary/5 to-transparent hover:from-primary/10 transition-all duration-300">
-//                     <div className="w-10 h-10 rounded-lg bg-linear-to-br from-primary to-secondary flex items-center justify-center shrink-0">
-//                       <span className="text-white text-lg">1</span>
-//                     </div>
-//                     <div>
-//                       <h4 className="font-semibold text-gray-900 mb-2">
-//                         Problem-First Mindset
-//                       </h4>
-//                       <p className="text-gray-600 text-sm leading-relaxed">
-//                         Every project begins with deep understanding of the core
-//                         challenge before writing a single line of code.
-//                       </p>
-//                     </div>
-//                   </div>
-
-//                   <div className="flex items-start gap-4 p-4 rounded-xl bg-linear-to-r from-secondary/5 to-transparent hover:from-secondary/10 transition-all duration-300">
-//                     <div className="w-10 h-10 rounded-lg bg-linear-to-br from-secondary to-accent flex items-center justify-center shrink-0">
-//                       <span className="text-white text-lg">2</span>
-//                     </div>
-//                     <div>
-//                       <h4 className="font-semibold text-gray-900 mb-2">
-//                         Design with Purpose
-//                       </h4>
-//                       <p className="text-gray-600 text-sm leading-relaxed">
-//                         Creating interfaces that are not just beautiful, but
-//                         intuitive, accessible, and aligned with user needs.
-//                       </p>
-//                     </div>
-//                   </div>
-
-//                   <div className="flex items-start gap-4 p-4 rounded-xl bg-linear-to-r from-accent/5 to-transparent hover:from-accent/10 transition-all duration-300">
-//                     <div className="w-10 h-10 rounded-lg bg-linear-to-br from-accent to-primary flex items-center justify-center shrink-0">
-//                       <span className="text-white text-lg">3</span>
-//                     </div>
-//                     <div>
-//                       <h4 className="font-semibold text-gray-900 mb-2">
-//                         Code with Clarity
-//                       </h4>
-//                       <p className="text-gray-600 text-sm leading-relaxed">
-//                         Writing clean, maintainable, and scalable code that
-//                         stands the test of time and growth.
-//                       </p>
-//                     </div>
-//                   </div>
-//                 </div>
-
-//                 {/* Tech stack showcase */}
-//                 <div className="mt-8 pt-6 border-t border-gray-200/50">
-//                   <div className="flex items-center gap-3 mb-4">
-//                     <div className="w-2 h-2 rounded-full bg-linear-to-r from-primary to-secondary animate-pulse" />
-//                     <span className="text-sm font-medium text-gray-700">
-//                       Currently Working With
-//                     </span>
-//                   </div>
-//                   <div className="flex flex-wrap gap-2">
-//                     {[
-//                       "React",
-//                       "Next.js",
-//                       "TypeScript",
-//                       "Node.js",
-//                       "Tailwind",
-//                       "MongoDB",
-//                     ].map((tech, idx) => (
-//                       <motion.span
-//                         key={tech}
-//                         initial={{ opacity: 0, scale: 0.8 }}
-//                         whileInView={{ opacity: 1, scale: 1 }}
-//                         viewport={{ once: true }}
-//                         transition={{ delay: 0.1 * idx }}
-//                         className="px-4 py-2 bg-linear-to-br from-gray-50 to-white text-gray-700 rounded-full text-sm font-medium border border-gray-200/50 shadow-sm hover:shadow-md hover:scale-105 transition-all duration-300"
-//                       >
-//                         {tech}
-//                       </motion.span>
-//                     ))}
-//                   </div>
-//                 </div>
-//               </div>
-//             </motion.div>
-
-//             {/* Right - Experience & Stats */}
-//             <motion.div
-//               initial={{ opacity: 0, x: 30 }}
-//               whileInView={{ opacity: 1, x: 0 }}
-//               viewport={{ once: true }}
-//               transition={{ duration: 0.7, delay: 0.4 }}
-//               className="group relative"
-//             >
-//               {/* Decorative background */}
-//               <div className="absolute inset-0 bg-linear-to-br from-secondary/10 via-secondary/5 to-accent/10 rounded-3xl blur-xl group-hover:blur-2xl transition-all duration-500" />
-//               <div className="absolute -inset-1 bg-linear-to-r from-secondary/20 to-accent/20 rounded-3xl blur opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-
-//               {/* Content */}
-//               <div className="relative bg-white/80 backdrop-blur-sm border border-white/40 rounded-2xl p-8 shadow-lg shadow-secondary/5 hover:shadow-xl hover:shadow-secondary/10 transition-all duration-300">
-//                 {/* Decorative icon */}
-//                 <div className="absolute -top-4 -right-4 w-16 h-16 rounded-2xl bg-linear-to-br from-secondary to-accent flex items-center justify-center shadow-lg">
-//                   <span className="text-2xl text-white">📊</span>
-//                 </div>
-
-//                 <h3 className="text-2xl font-bold bg-linear-to-r from-secondary to-accent bg-clip-text text-transparent mb-8">
-//                   Experience & Metrics
-//                 </h3>
-
-//                 {/* Animated Stats */}
-//                 <div className="space-y-8">
-//                   {/* Years Experience */}
-//                   <div className="space-y-4">
-//                     <div className="flex items-center justify-between">
-//                       <div className="flex items-center gap-3">
-//                         <div className="w-10 h-10 rounded-xl bg-linear-to-br from-primary/20 to-primary/10 flex items-center justify-center">
-//                           <span className="text-primary text-xl">🚀</span>
-//                         </div>
-//                         <div>
-//                           <div className="text-3xl font-bold bg-linear-to-r from-primary to-secondary bg-clip-text text-transparent">
-//                             3+ Years
-//                           </div>
-//                           <div className="text-sm text-gray-600">
-//                             Full Stack Experience
-//                           </div>
-//                         </div>
-//                       </div>
-//                       <div className="text-xs px-3 py-1 rounded-full bg-primary/10 text-primary font-medium">
-//                         Expert
-//                       </div>
-//                     </div>
-//                     <div className="w-full h-3 bg-linear-to-r from-gray-200/50 to-gray-200/30 rounded-full overflow-hidden">
-//                       <motion.div
-//                         initial={{ width: 0 }}
-//                         whileInView={{ width: "85%" }}
-//                         viewport={{ once: true }}
-//                         transition={{
-//                           duration: 1.5,
-//                           delay: 0.5,
-//                           ease: "easeOut",
-//                         }}
-//                         className="h-full rounded-full bg-linear-to-r from-primary to-secondary relative"
-//                       >
-//                         <div className="absolute inset-0 bg-linear-to-r from-transparent via-white/30 to-transparent animate-shimmer" />
-//                       </motion.div>
-//                     </div>
-//                   </div>
-
-//                   {/* Projects Delivered */}
-//                   <div className="space-y-4">
-//                     <div className="flex items-center justify-between">
-//                       <div className="flex items-center gap-3">
-//                         <div className="w-10 h-10 rounded-xl bg-linear-to-br from-secondary/20 to-secondary/10 flex items-center justify-center">
-//                           <span className="text-secondary text-xl">🎯</span>
-//                         </div>
-//                         <div>
-//                           <div className="text-3xl font-bold bg-linear-to-r from-secondary to-accent bg-clip-text text-transparent">
-//                             25+ Projects
-//                           </div>
-//                           <div className="text-sm text-gray-600">
-//                             Successfully Delivered
-//                           </div>
-//                         </div>
-//                       </div>
-//                       <div className="text-xs px-3 py-1 rounded-full bg-secondary/10 text-secondary font-medium">
-//                         100% Success
-//                       </div>
-//                     </div>
-//                     <div className="w-full h-3 bg-linear-to-r from-gray-200/50 to-gray-200/30 rounded-full overflow-hidden">
-//                       <motion.div
-//                         initial={{ width: 0 }}
-//                         whileInView={{ width: "92%" }}
-//                         viewport={{ once: true }}
-//                         transition={{
-//                           duration: 1.5,
-//                           delay: 0.7,
-//                           ease: "easeOut",
-//                         }}
-//                         className="h-full rounded-full bg-linear-to-r from-secondary to-accent relative"
-//                       >
-//                         <div className="absolute inset-0 bg-linear-to-r from-transparent via-white/30 to-transparent animate-shimmer" />
-//                       </motion.div>
-//                     </div>
-//                   </div>
-
-//                   {/* Client Satisfaction */}
-//                   <div className="space-y-4">
-//                     <div className="flex items-center justify-between">
-//                       <div className="flex items-center gap-3">
-//                         <div className="w-10 h-10 rounded-xl bg-linear-to-br from-accent/20 to-accent/10 flex items-center justify-center">
-//                           <span className="text-accent text-xl">😊</span>
-//                         </div>
-//                         <div>
-//                           <div className="text-3xl font-bold bg-linear-to-r from-accent to-primary bg-clip-text text-transparent">
-//                             100%
-//                           </div>
-//                           <div className="text-sm text-gray-600">
-//                             Client Satisfaction
-//                           </div>
-//                         </div>
-//                       </div>
-//                       <div className="text-xs px-3 py-1 rounded-full bg-accent/10 text-accent font-medium">
-//                         Top Rated
-//                       </div>
-//                     </div>
-//                     <div className="w-full h-3 bg-linear-to-r from-gray-200/50 to-gray-200/30 rounded-full overflow-hidden">
-//                       <motion.div
-//                         initial={{ width: 0 }}
-//                         whileInView={{ width: "100%" }}
-//                         viewport={{ once: true }}
-//                         transition={{
-//                           duration: 1.5,
-//                           delay: 0.9,
-//                           ease: "easeOut",
-//                         }}
-//                         className="h-full rounded-full bg-linear-to-r from-accent to-primary relative"
-//                       >
-//                         <div className="absolute inset-0 bg-linear-to-r from-transparent via-white/30 to-transparent animate-shimmer" />
-//                       </motion.div>
-//                     </div>
-//                   </div>
-//                 </div>
-
-//                 {/* CTA with gradient */}
-//                 <motion.div
-//                   initial={{ opacity: 0, y: 20 }}
-//                   whileInView={{ opacity: 1, y: 0 }}
-//                   viewport={{ once: true }}
-//                   transition={{ delay: 1.1 }}
-//                   className="mt-10 pt-8 border-t border-gray-200/50"
-//                 >
-//                   <a
-//                     href="#contact"
-//                     className="group w-full block text-center px-6 py-4 rounded-xl bg-linear-to-r from-primary via-secondary to-accent text-white font-semibold shadow-lg hover:shadow-xl hover:scale-[1.02] active:scale-[0.98] transition-all duration-300 relative overflow-hidden"
-//                   >
-//                     {/* Shimmer effect */}
-//                     <div className="absolute inset-0 bg-linear-to-r from-transparent via-white/20 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-1000" />
-
-//                     <div className="relative flex items-center justify-center gap-3">
-//                       <span>Let&apos;s Build Something Amazing</span>
-//                       <span className="group-hover:translate-x-2 transition-transform">
-//                         🚀
-//                       </span>
-//                     </div>
-//                   </a>
-//                 </motion.div>
-//               </div>
-//             </motion.div>
-//           </div>
-//         </div>
-
-//         {/* Bottom Decoration */}
-//         <motion.div
-//           initial={{ opacity: 0 }}
-//           whileInView={{ opacity: 1 }}
-//           viewport={{ once: true }}
-//           transition={{ delay: 0.8 }}
-//           className="mt-24 flex justify-center"
-//         >
-//           <div className="w-24 h-px bg-gray-200" />
-//         </motion.div>
-//       </div>
-//     </section>
-//   );
-// }
-
-
 "use client";
 
 import { motion } from "framer-motion";
@@ -339,7 +9,6 @@ import {
   FaRocket,
   FaChartLine,
   FaUsers,
-  FaLayerGroup,
   FaShieldAlt,
 } from "react-icons/fa";
 
@@ -368,8 +37,8 @@ export default function About() {
   ];
 
   const stats = [
-    { value: "3+", label: "Years Experience", icon: "🚀" },
-    { value: "25+", label: "Projects Completed", icon: "🎯" },
+    { value: "1+", label: "Years Experience", icon: "🚀" },
+    { value: "20+", label: "Projects Completed", icon: "🎯" },
     { value: "100%", label: "Client Satisfaction", icon: "😊" },
     { value: "∞", label: "Passion for Learning", icon: "📚" },
   ];
@@ -378,7 +47,6 @@ export default function About() {
     { name: "React", level: 95, color: "from-cyan-400 to-blue-500" },
     { name: "Next.js", level: 90, color: "from-gray-900 to-gray-700" },
     { name: "Node.js", level: 85, color: "from-green-500 to-emerald-600" },
-    { name: "TypeScript", level: 80, color: "from-blue-600 to-indigo-600" },
     { name: "MongoDB", level: 75, color: "from-green-600 to-teal-600" },
     { name: "Tailwind", level: 95, color: "from-cyan-500 to-blue-600" },
   ];
@@ -425,7 +93,7 @@ export default function About() {
         <div className="grid lg:grid-cols-2 gap-12 items-start">
           {/* Left Column - Introduction & Principles */}
           <div className="space-y-12">
-            {/* Introduction Card */}
+            {/* Introduction Card - UPDATED WITH PERSONAL STORY */}
             <motion.div
               initial={{ opacity: 0, x: -30 }}
               whileInView={{ opacity: 1, x: 0 }}
@@ -455,17 +123,57 @@ export default function About() {
                   </div>
                 </div>
 
+                {/* UPDATED: Personal Programming Journey */}
                 <div className="space-y-6">
-                  <p className="text-gray-700 leading-relaxed">
-                    As a passionate full-stack developer, I specialize in building modern web applications 
-                    that combine elegant design with robust engineering. My journey in tech has been driven 
-                    by a constant desire to learn, innovate, and create meaningful digital experiences.
-                  </p>
-                  <p className="text-gray-700 leading-relaxed">
-                    I believe that great software isn&apos;t just about writing code—it&apos;s about understanding 
-                    people, solving real problems, and creating value. Every project is an opportunity 
-                    to push boundaries and deliver excellence.
-                  </p>
+                  <div>
+                    <h3 className="text-xl font-bold text-gray-900 mb-3 flex items-center gap-2">
+                      <span className="text-2xl">🎓</span>
+                      My Programming Journey
+                    </h3>
+                    <p className="text-gray-700 leading-relaxed">
+                      My journey into programming began in 2003 when I enrolled in Computer Science at the University of Pune. 
+                      What started as curiosity about how websites work quickly transformed into a deep passion for building 
+                      digital solutions. My first project was a simple college management system, and from that moment, I was 
+                      completely hooked on the power of code to solve real-world problems.
+                    </p>
+                  </div>
+
+                  <div>
+                    <h3 className="text-xl font-bold text-gray-900 mb-3 flex items-center gap-2">
+                      <span className="text-2xl">💼</span>
+                      What I Love to Build
+                    </h3>
+                    <p className="text-gray-700 leading-relaxed">
+                      I particularly enjoy working on full-stack web applications that solve real-world problems and create 
+                      meaningful impact. Healthcare platforms like <strong>CareBook</strong> (doctor appointment booking systems), 
+                      community-driven applications like <strong>CleanConnect</strong> (issue reporting portals), and e-commerce 
+                      solutions like <strong>GreenNest</strong> are the types of projects that truly excite me. I love the challenge 
+                      of building end-to-end solutions that combine elegant frontend design with robust backend architecture.
+                    </p>
+                  </div>
+
+                  <div>
+                    <h3 className="text-xl font-bold text-gray-900 mb-3 flex items-center gap-2">
+                      <span className="text-2xl">🌟</span>
+                      Beyond Coding
+                    </h3>
+                    <p className="text-gray-700 leading-relaxed">
+                      My MBA in Marketing from the University of Dhaka gives me a unique perspective on user-centric design 
+                      and business strategy, which I apply to every project. When I&apos;m not coding, I&apos;m constantly learning 
+                      through tech blogs, online courses, and contributing to open-source projects. I&apos;m passionate about staying 
+                      current with emerging technologies like AI integration, serverless architectures, and modern DevOps practices. 
+                      In my downtime, I enjoy reading tech documentaries, exploring new frameworks, and occasionally unwinding with 
+                      strategy games that challenge my problem-solving skills in different ways.
+                    </p>
+                  </div>
+
+                  <div className="pt-6 border-t border-gray-200/50">
+                    <p className="text-gray-700 leading-relaxed italic">
+                      &quot;I believe that great software isn&apos;t just about writing code—it&apos;s about understanding people, 
+                      solving real problems, and creating lasting value. Every project is an opportunity to push boundaries and 
+                      deliver excellence.&quot;
+                    </p>
+                  </div>
                 </div>
 
                 {/* Stats */}
@@ -497,30 +205,33 @@ export default function About() {
               transition={{ delay: 0.3 }}
               className="relative"
             >
-              <div className="bg-gradient-to-br from-primary/5 to-secondary/5 rounded-3xl p-8 border border-gray-200/50">
-                <h3 className="text-2xl font-bold text-gray-900 mb-8 flex items-center gap-3">
-                  <FaLayerGroup className="text-primary" />
-                  Development Philosophy
-                </h3>
-                <div className="grid sm:grid-cols-2 gap-6">
+              <div className="absolute -inset-1 bg-gradient-to-r from-accent/20 to-primary/20 rounded-3xl blur opacity-0 hover:opacity-100 transition-opacity duration-500" />
+              
+              <div className="relative bg-white rounded-3xl p-8 shadow-xl border border-gray-200/50">
+                <div className="flex items-center gap-3 mb-8">
+                  <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-accent to-primary flex items-center justify-center text-white text-2xl">
+                    🎯
+                  </div>
+                  <h3 className="text-2xl font-bold text-gray-900">Development Principles</h3>
+                </div>
+
+                <div className="grid gap-6">
                   {principles.map((principle, index) => (
                     <motion.div
                       key={principle.title}
-                      initial={{ opacity: 0, scale: 0.9 }}
-                      whileInView={{ opacity: 1, scale: 1 }}
+                      initial={{ opacity: 0, x: -20 }}
+                      whileInView={{ opacity: 1, x: 0 }}
                       viewport={{ once: true }}
-                      transition={{ delay: 0.4 + index * 0.1 }}
+                      transition={{ delay: 0.1 * index }}
                       className="group"
                     >
-                      <div className="bg-white rounded-2xl p-6 shadow-sm border border-gray-200/50 hover:shadow-md hover:border-primary/30 transition-all duration-300">
-                        <div className="flex items-start gap-4">
-                          <div className="p-3 rounded-xl bg-gradient-to-br from-gray-50 to-white">
-                            {principle.icon}
-                          </div>
-                          <div>
-                            <h4 className="font-bold text-gray-900 mb-2">{principle.title}</h4>
-                            <p className="text-gray-600 text-sm">{principle.description}</p>
-                          </div>
+                      <div className="flex items-start gap-4 p-4 rounded-2xl hover:bg-gradient-to-r hover:from-gray-50 hover:to-white transition-all duration-300">
+                        <div className="p-3 rounded-xl bg-gradient-to-br from-gray-50 to-white group-hover:shadow-md transition-shadow">
+                          {principle.icon}
+                        </div>
+                        <div>
+                          <h4 className="font-bold text-gray-900 mb-2">{principle.title}</h4>
+                          <p className="text-gray-600 text-sm">{principle.description}</p>
                         </div>
                       </div>
                     </motion.div>

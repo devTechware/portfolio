@@ -8,7 +8,11 @@ import {
   FaExternalLinkAlt, 
   FaGithub, 
   FaCode, 
-  FaRocket
+  FaRocket,
+  FaClock,
+  FaChartLine,
+  FaUsers,
+  FaCheckCircle
 } from "react-icons/fa";
 
 export default function Projects() {
@@ -32,12 +36,7 @@ export default function Projects() {
   // Add category to each project
   const projectsWithCategory = PROJECTS.map(project => ({
     ...project,
-    category: getProjectCategory(project),
-    duration: "4-6 weeks", // Add default values
-    complexity: "7/10",
-    team: "Solo",
-    status: "Live",
-    features: project.stack.slice(0, 4) // Use stack items as features
+    category: getProjectCategory(project)
   }));
 
   // Get unique categories
@@ -78,7 +77,7 @@ export default function Projects() {
             Innovative solutions combining cutting-edge technology with elegant design
           </p>
 
-          {/* Filter buttons - NOW WORKING */}
+          {/* Filter buttons */}
           <motion.div 
             className="flex flex-wrap justify-center gap-3 mb-12"
             initial={{ opacity: 0, y: 20 }}
@@ -226,7 +225,7 @@ export default function Projects() {
         </motion.div>
       </div>
 
-      {/* Project Details Modal */}
+      {/* Project Details Modal - UPDATED WITH ALL 10 REQUIRED ELEMENTS */}
       <AnimatePresence>
         {selected && (
           <>
@@ -244,36 +243,59 @@ export default function Projects() {
               exit={{ opacity: 0, scale: 0.9, y: 50 }}
               className="fixed inset-0 z-50 flex items-center justify-center p-4 pointer-events-none"
             >
-              <div className="w-full max-w-4xl max-h-[90vh] overflow-y-auto pointer-events-auto rounded-3xl">
+              <div className="w-full max-w-5xl max-h-[90vh] overflow-y-auto pointer-events-auto rounded-3xl">
                 <div className="bg-white rounded-3xl shadow-2xl overflow-hidden">
                   {/* Modal header */}
                   <div className="relative p-8 bg-gradient-to-r from-primary to-secondary">
                     <button
                       onClick={() => setSelected(null)}
-                      className="absolute top-6 right-6 w-12 h-12 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center text-white hover:bg-white/30 transition-colors"
+                      className="absolute top-6 right-6 w-12 h-12 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center text-white hover:bg-white/30 transition-colors text-2xl"
                     >
-                      ✕
+                      ×
                     </button>
                     
-                    <h3 className="text-3xl font-bold text-white mb-2">
+                    <h3 className="text-3xl font-bold text-white mb-3">
                       {selected.name}
                     </h3>
-                    <p className="text-white/90">{selected.description}</p>
+                    
+                    {/* Project Metadata - REQUIREMENT #10 */}
+                    <div className="flex flex-wrap gap-3 mb-4">
+                      <span className="px-3 py-1.5 bg-white/20 backdrop-blur-sm rounded-full text-sm font-medium text-white flex items-center gap-2">
+                        <FaClock /> {selected.duration}
+                      </span>
+                      <span className="px-3 py-1.5 bg-white/20 backdrop-blur-sm rounded-full text-sm font-medium text-white flex items-center gap-2">
+                        <FaChartLine /> Complexity: {selected.complexity}
+                      </span>
+                      <span className="px-3 py-1.5 bg-white/20 backdrop-blur-sm rounded-full text-sm font-medium text-white flex items-center gap-2">
+                        <FaUsers /> {selected.team}
+                      </span>
+                      <span className="px-3 py-1.5 bg-white/20 backdrop-blur-sm rounded-full text-sm font-medium text-white flex items-center gap-2">
+                        <FaCheckCircle /> {selected.status}
+                      </span>
+                    </div>
+                    
+                    {/* REQUIREMENT #2: Brief Description (using longDescription) */}
+                    <p className="text-white/90 text-base leading-relaxed">
+                      {selected.longDescription}
+                    </p>
                   </div>
 
                   {/* Modal content */}
                   <div className="p-8">
-                    <div className="space-y-6">
-                      {/* Tech Stack */}
+                    <div className="space-y-8">
+                      {/* REQUIREMENT #1: Tech Stack */}
                       <div>
-                        <h4 className="text-xl font-bold text-gray-900 mb-4">
+                        <h4 className="text-2xl font-bold text-gray-900 mb-4 flex items-center gap-3">
+                          <span className="w-10 h-10 rounded-xl bg-gradient-to-br from-primary to-secondary flex items-center justify-center text-white">
+                            💻
+                          </span>
                           Technology Stack
                         </h4>
                         <div className="flex flex-wrap gap-3">
                           {selected.stack.map((tech, idx) => (
                             <span
                               key={idx}
-                              className="px-4 py-2 bg-gradient-to-r from-gray-50 to-white text-gray-800 font-medium rounded-xl border border-gray-200"
+                              className="px-4 py-2 bg-gradient-to-r from-gray-50 to-white text-gray-800 font-medium rounded-xl border border-gray-200 hover:border-primary/30 transition-colors"
                             >
                               {tech}
                             </span>
@@ -281,36 +303,87 @@ export default function Projects() {
                         </div>
                       </div>
 
-                      {/* Challenges & Improvements */}
-                      <div className="grid md:grid-cols-2 gap-6">
-                        <div className="bg-blue-50 rounded-xl p-6">
-                          <h4 className="font-bold text-blue-900 mb-3">Challenges</h4>
-                          <p className="text-blue-800">{selected.challenges}</p>
-                        </div>
-                        <div className="bg-green-50 rounded-xl p-6">
-                          <h4 className="font-bold text-green-900 mb-3">Future Improvements</h4>
-                          <p className="text-green-800">{selected.improvements}</p>
+                      {/* REQUIREMENT #7: Key Features Implemented */}
+                      <div>
+                        <h4 className="text-2xl font-bold text-gray-900 mb-4 flex items-center gap-3">
+                          <span className="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-500 to-cyan-500 flex items-center justify-center text-white">
+                            ⭐
+                          </span>
+                          Key Features
+                        </h4>
+                        <div className="grid md:grid-cols-2 gap-4">
+                          {selected.features.map((feature, idx) => (
+                            <div
+                              key={idx}
+                              className="flex items-start gap-3 p-4 bg-gradient-to-br from-blue-50 to-cyan-50 rounded-xl border border-blue-100"
+                            >
+                              <span className="text-primary text-xl mt-0.5">🎯</span>
+                              <span className="text-gray-700 flex-1">{feature}</span>
+                            </div>
+                          ))}
                         </div>
                       </div>
 
-                      {/* Action Buttons */}
-                      <div className="flex flex-col sm:flex-row gap-4 pt-6">
-                        <a
-                          href={selected.live}
-                          target="_blank"
-                          className="flex-1 py-3.5 bg-gradient-to-r from-primary to-secondary text-white rounded-xl font-semibold hover:shadow-lg transition-shadow flex items-center justify-center gap-3"
-                        >
-                          <FaExternalLinkAlt />
-                          Visit Live Site
-                        </a>
-                        <a
-                          href={selected.client}
-                          target="_blank"
-                          className="flex-1 py-3.5 bg-white text-gray-800 rounded-xl font-semibold hover:bg-gray-50 transition-colors border border-gray-300 flex items-center justify-center gap-3"
-                        >
-                          <FaGithub />
-                          View Source Code
-                        </a>
+                      {/* REQUIREMENT #5, #6, #8, #9: Challenges, Solutions, Improvements, Future Plans */}
+                      <div className="grid gap-6">
+                        {/* REQUIREMENT #5: Challenges Faced */}
+                        <div className="bg-gradient-to-br from-orange-50 to-red-50 rounded-2xl p-6 border border-orange-100">
+                          <h4 className="font-bold text-orange-900 mb-3 text-xl flex items-center gap-2">
+                            <span className="text-2xl">🔥</span>
+                            Challenges Faced During Development
+                          </h4>
+                          <p className="text-orange-800 leading-relaxed">{selected.challenges}</p>
+                        </div>
+
+                        {/* REQUIREMENT #6: Solutions & Learnings */}
+                        <div className="bg-gradient-to-br from-green-50 to-emerald-50 rounded-2xl p-6 border border-green-100">
+                          <h4 className="font-bold text-green-900 mb-3 text-xl flex items-center gap-2">
+                            <span className="text-2xl">💡</span>
+                            Solutions & Key Learnings
+                          </h4>
+                          <p className="text-green-800 leading-relaxed">{selected.learnings}</p>
+                        </div>
+
+                        {/* REQUIREMENT #8 & #9: Future Improvements & Plans */}
+                        <div className="bg-gradient-to-br from-blue-50 to-indigo-50 rounded-2xl p-6 border border-blue-100">
+                          <h4 className="font-bold text-blue-900 mb-3 text-xl flex items-center gap-2">
+                            <span className="text-2xl">🚀</span>
+                            Future Improvements & Development Plans
+                          </h4>
+                          <p className="text-blue-800 leading-relaxed">{selected.improvements}</p>
+                        </div>
+                      </div>
+
+                      {/* REQUIREMENT #3 & #4: Live Project Link & GitHub Repository */}
+                      <div className="border-t border-gray-200 pt-8">
+                        <h4 className="text-xl font-bold text-gray-900 mb-4">Project Links</h4>
+                        <div className="flex flex-col sm:flex-row gap-4">
+                          <a
+                            href={selected.live}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="flex-1 py-4 bg-gradient-to-r from-primary to-secondary text-white rounded-xl font-semibold hover:shadow-xl hover:scale-[1.02] transition-all flex items-center justify-center gap-3"
+                          >
+                            <FaExternalLinkAlt />
+                            Visit Live Site
+                          </a>
+                          <a
+                            href={selected.client}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="flex-1 py-4 bg-white text-gray-800 rounded-xl font-semibold hover:bg-gray-50 transition-colors border-2 border-gray-300 hover:border-primary flex items-center justify-center gap-3"
+                          >
+                            <FaGithub />
+                            View Source Code
+                          </a>
+                        </div>
+                      </div>
+
+                      {/* Additional Info */}
+                      <div className="bg-gradient-to-r from-primary/5 via-secondary/5 to-accent/5 rounded-2xl p-6 border border-gray-200/50">
+                        <p className="text-gray-700 text-center">
+                          💬 <strong>Interested in this project?</strong> Feel free to explore the live demo and check out the source code!
+                        </p>
                       </div>
                     </div>
                   </div>
